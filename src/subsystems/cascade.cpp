@@ -116,6 +116,11 @@ void score() {
     cascade_target = 0;
 }
 
+void cascade_down() {
+    cascade_target = 0;
+    cascadePID.target_set(0);
+}
+
 void intake() {
     wrist_motor.move(-127);
     wristState = 1;
@@ -130,35 +135,4 @@ void intake() {
     cascadePID.target_set(100);
     cascade_target = 1;
 
-}
-
-
-
-
-
-
-void press_and_hold_example() {
-    if (master.get_digital(DIGITAL_A)) {
-        //* code here
-    }
-}
-
-void press_example() {
-    if (master.get_digital_new_press(DIGITAL_B)) {
-        //* code here
-    }
-}
-
-bool toggle = false;
-void toggle_example() {
-    if (master.get_digital_new_press(DIGITAL_X)) {
-        toggle = !toggle;
-    }
-
-    if (toggle) {
-        //* code here
-    }
-    else if (!toggle) {
-        //* code here
-    }
 }

@@ -8,3 +8,4 @@ extern void Cascade_opcontrol();
 extern void set_cascade(int input);
 extern void cascade_task();
 extern void score();
+extern void cascade_down();

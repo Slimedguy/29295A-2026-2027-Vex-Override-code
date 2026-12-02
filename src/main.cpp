@@ -266,12 +266,8 @@ void opcontrol() {
     //Cascade_opcontrol(); //being run in task above line 255.
     Ratchet_claw_opcontrol(); 
     Wrist_opcontrol();
-    if (master.get_digital_new_press(DIGITAL_LEFT)) {
-      score();
-    }
-
-    if (master.get_digital_new_press(DIGITAL_X)) {
-      score();
+    if (master.get_digital_new_press(DIGITAL_Y)) {
+      cascade_down();
     }
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
   }
