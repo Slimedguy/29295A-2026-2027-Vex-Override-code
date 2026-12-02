@@ -11,13 +11,13 @@
     ;pickup mech control
 */
 
-int wristState = 1;
+int wristState = 0;
 
 void Ratchet_claw_opcontrol() {
     if (master.get_digital(DIGITAL_R2)) {
         Ratchet_claw.move(127);
     }
-    else if (master.get_digital(DIGITAL_L2)) {
+    else if (master.get_digital(DIGITAL_L2) || master.get_digital(DIGITAL_Y)) {
         Ratchet_claw.move(-127);
     }
     else {

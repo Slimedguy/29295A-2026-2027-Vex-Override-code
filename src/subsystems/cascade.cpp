@@ -110,15 +110,16 @@ void cascade_task() {
 
 // score
 void score() {
-    wrist_motor.move(-127);
-    wristState = 1;
     cascadePID.target_set(0);
     cascade_target = 0;
+    pros::delay(100);
+    Ratchet_claw.move(-127);
 }
 
 void cascade_down() {
     cascade_target = 0;
     cascadePID.target_set(0);
+    Ratchet_claw.move(-127);
 }
 
 void intake() {
