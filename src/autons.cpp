@@ -385,81 +385,82 @@ void measure_offsets() {
 
 
 void leftside_three_pin() {
-  cascadePID.target_set(150);
-  wrist_motor.move(10);
-  Ratchet_claw.move(100);
+  cascadePID.target_set(110);
+  wrist_motor.move(20);
+  Ratchet_claw.move(50);
   chassis.pid_drive_set(-3_in, DRIVE_SPEED);
   chassis.pid_wait();
   
-  chassis.pid_drive_set(4_in, 50);
+  chassis.pid_drive_set(5_in, 60);
   chassis.pid_wait();
-  chassis.pid_drive_set(-3_in, 50);
+  chassis.pid_drive_set(-4.4_in, 60);
   chassis.pid_wait();
-  chassis.pid_drive_set(3.9_in, 50);
+  chassis.pid_drive_set(5.1_in, 100);
   chassis.pid_wait();
   
-  chassis.pid_drive_set(-7.2_in, DRIVE_SPEED);
+  chassis.pid_drive_set(-7_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
   
-  cascadePID.target_set(300);
+  cascadePID.target_set(310);
   
   chassis.pid_turn_set(86, TURN_SPEED);
   chassis.pid_wait_quick_chain();
   
   
-  chassis.pid_drive_set(-15_in, 60);
-  chassis.pid_wait_quick();
+  chassis.pid_drive_set(-14.3_in, 60);
+  chassis.pid_wait_quick_chain();
   
+  pros::delay(10);
   score();
   
   chassis.pid_drive_set(4.6_in, DRIVE_SPEED);
   chassis.pid_wait_quick_chain();
   Ratchet_claw.move(0);
   
-  chassis.pid_turn_set(31, TURN_SPEED);
+  chassis.pid_turn_set(33, TURN_SPEED);
   cascadePID.target_set(0);
   chassis.pid_wait_quick_chain();
   
   Ratchet_claw.move(100);
-  chassis.pid_drive_set(-21_in, 60);
+  chassis.pid_drive_set(-21_in, 50, true);
   chassis.pid_wait_quick_chain();
   cascadePID.target_set(120);
   
-  chassis.pid_drive_set(-6_in, 60);
+  chassis.pid_drive_set(-1_in, 40);
   chassis.pid_wait_quick_chain();
   
   chassis.pid_turn_set(176, TURN_SPEED);
   chassis.pid_wait_quick_chain();
-  cascadePID.target_set(400);
+  cascadePID.target_set(450);
   
-  chassis.pid_drive_set(-20.5_in, 60);
+  chassis.pid_drive_set(-20.5_in, 60, true);
   chassis.pid_wait_quick_chain();
-
+  
+  cascadePID.target_set(380);
   score();
   
   chassis.pid_drive_set(10_in, 60);
   chassis.pid_wait_quick_chain();
   Ratchet_claw.move(127);
   
-  chassis.pid_turn_set(125, TURN_SPEED);
+  chassis.pid_turn_set(134, TURN_SPEED);
   chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(-26_in, 60);
   chassis.pid_wait_quick_chain();
   
-  chassis.pid_drive_set(-4_in, 60);
+  chassis.pid_drive_set(-5.5_in, 60);
   chassis.pid_wait_quick_chain();
   cascadePID.target_set(320);
   
   chassis.pid_turn_set(270, TURN_SPEED);
   chassis.pid_wait_quick_chain();
   
-  cascadePID.target_set(720);
+  cascadePID.target_set(780);
   
-  chassis.pid_drive_set(-19_in, 60);
+  chassis.pid_drive_set(-21.5_in, 60);
   chassis.pid_wait_quick_chain();
 
   score();
   
-  pros::delay(400); //! REMOVE AFTER TESTING
 }
