@@ -50,6 +50,7 @@
 #include "subsystems/customPID.hpp"
 #include "subsystems/cascade.hpp"
 #include "subsystems/hand.hpp"
+inline bool run_cascade_task = true;
 
 /**
  * If you find doing pros::Motor() to be tedious and you'd prefer just to do

@@ -19,3 +19,4 @@ void measure_offsets();
 
 // custom autons
 void leftside_three_pin();
+void Skills_Aut();

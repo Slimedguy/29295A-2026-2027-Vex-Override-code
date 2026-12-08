@@ -11,7 +11,7 @@
 
 
 int max_cascade_height = 830.0;
-std::array<double, 7> cascade_position_list = {0.01, 0.10, 0.30, 0.50, 0.70, 0.90, 0.100};
+std::array<double, 7> cascade_position_list = {0.01, 0.10, 0.30, 0.50, 0.70, 0.90, 100.0};
 int cascade_position = 0; // up to 6
 
 int button_leniency = 200; //milliseconds
@@ -25,7 +25,8 @@ void Cascade_opcontrol() {
             string button_state = "unknown";
 
             while (true) {
-                cascade_motor.move(127);
+                if (!cascade_position == 6) {cascade_motor.move(127);}
+                
                 if (start_time + button_leniency <= pros::millis()) {
                     button_state = "held";
                     break;
@@ -39,7 +40,7 @@ void Cascade_opcontrol() {
             }
             
             if (button_state == "pressed") {
-                if (cascade_position < cascade_position_list.size()) {
+                if (cascade_position < 6) {
                     cascade_position += 1;
                 }
                 // if (cascade_position > cascade_position_list.size() - 1) {cascade_position = 0;}
@@ -59,7 +60,8 @@ void Cascade_opcontrol() {
             string button_state = "unknown";
 
             while (true) {
-                cascade_motor.move(-127);
+                if (!cascade_position == 0) {cascade_motor.move(-127);}
+                
                 if (start_time + button_leniency <= pros::millis()) {
                     button_state = "held";
                     break;
@@ -102,24 +104,26 @@ void cascade_task() {
     cascadePID.target_set(0);
     pros::delay(100);
     while (true) {
-        cascade_motor.move(cascadePID.compute(cascade_sensor.get_position() / 100.0));
-
+        if (run_cascade_task) {
+            cascade_motor.move(cascadePID.compute(cascade_sensor.get_position() / 100.0));
+        }
         pros::delay(ez::util::DELAY_TIME);
     }
 }
 
 // score
 void score() {
+    pros::delay(80);
     cascadePID.target_set(0);
     cascade_target = 0;
-    pros::delay(100);
+    pros::delay(80);
     Ratchet_claw.move(-127);
 }
 
 void cascade_down() {
     cascade_target = 0;
-    cascadePID.target_set(0);
     Ratchet_claw.move(-127);
+    cascadePID.target_set(0);
 }
 
 void intake() {
