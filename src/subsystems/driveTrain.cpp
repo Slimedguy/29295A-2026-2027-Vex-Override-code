@@ -29,6 +29,10 @@ void Drivetrain_opcontrol() {
     leftDrv = powerC + turnC;
     rightDrv = powerC - turnC;
 
+    if (master.get_digital(DIGITAL_B)) {
+        rightDrv = rightDrv / 2;
+    }
+
     // Arcade Drive, setting the motor velocity
     chassis.drive_set(leftDrv, rightDrv);
 }

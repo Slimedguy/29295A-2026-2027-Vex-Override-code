@@ -566,5 +566,18 @@ void Skills_Aut() {
   
   run_cascade_task = true;
   score();
+
+  chassis.pid_drive_set(20.6_in, 50);
+  chassis.pid_wait_quick_chain();
+  
+  chassis.pid_turn_set(179, TURN_SPEED);  
+  chassis.pid_wait_quick_chain();
+  
+  Ratchet_claw.move(100);
+  chassis.pid_drive_set(-13_in, 80);
+  chassis.pid_wait();
+  cascadePID.target_set(10);
+
+  
   pros::delay(90000);
 }
