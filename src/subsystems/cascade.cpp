@@ -113,10 +113,13 @@ void cascade_task() {
 
 // score    
 void score() {
+    cascadePID.constants_set(2, 0, 0.7, 0);
     pros::delay(80);
     Ratchet_claw.move(-127);
-    cascadePID.target_set(10);
+    cascadePID.target_set(60);
     cascade_target = 0;
+    pros::delay(80);
+    cascadePID.constants_set(3, 0, 0.2, 0);
 }
 
 void cascade_down() {
