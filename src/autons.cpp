@@ -384,6 +384,95 @@ void measure_offsets() {
 // . . .
 
 
+void rightside_three_pin() {
+  cascadePID.target_set(110);
+  wrist_motor.move(20);
+  Ratchet_claw.move(50);
+  chassis.pid_drive_set(-3_in, DRIVE_SPEED);
+  chassis.pid_wait();
+  
+  chassis.pid_drive_set(5_in, 60);
+  chassis.pid_wait();
+  chassis.pid_drive_set(-4.4_in, 60);
+  chassis.pid_wait();
+  chassis.pid_drive_set(5.1_in, 100);
+  chassis.pid_wait();
+  
+  chassis.pid_drive_set(-6.5_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  
+  cascadePID.target_set(310);
+  
+  chassis.pid_turn_set(-86, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  
+  
+  chassis.pid_drive_set(-14.1_in, 50);
+  chassis.pid_wait_quick_chain();
+  
+  pros::delay(80);
+  cascadePID.target_set(60);
+  cascade_target = 0;              // ! score 1
+  pros::delay(80);
+  Ratchet_claw.move(-127);
+  pros::delay(80);
+  
+  chassis.pid_drive_set(4.6_in, DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  Ratchet_claw.move(0);
+  
+  chassis.pid_turn_set(-34, TURN_SPEED);
+  cascadePID.target_set(0);
+  chassis.pid_wait_quick_chain();
+  
+  Ratchet_claw.move(-90);
+  chassis.pid_drive_set(-22_in, 30, true);
+  chassis.pid_wait_quick_chain();
+  Ratchet_claw.move(100);
+  cascadePID.target_set(120);
+  
+  chassis.pid_drive_set(-2.5_in, 30, true);
+  chassis.pid_wait_quick_chain();
+  
+  chassis.pid_turn_set(-176, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  cascadePID.target_set(500);
+  
+  chassis.pid_drive_set(-20.5_in, 50, true);
+  chassis.pid_wait_quick();
+  
+  cascadePID.target_set(430);
+  pros::delay(10);                           //! 2nd
+  score();
+  
+  chassis.pid_drive_set(10_in, 60);
+  chassis.pid_wait_quick_chain();
+  Ratchet_claw.move(127);
+  
+  chassis.pid_turn_set(-134, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  
+  chassis.pid_drive_set(-26.8_in, 35);
+  chassis.pid_wait_quick_chain();
+  
+  cascadePID.target_set(320);
+  
+  chassis.pid_turn_set(-264, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  
+  cascadePID.target_set(780);
+  
+  chassis.pid_drive_set(-21.5_in, 50);
+  chassis.pid_wait_quick_chain();
+  
+  cascadePID.target_set(740);
+  pros::delay(10);
+  score();
+  
+  chassis.pid_turn_set(-180, 127);
+  chassis.pid_wait_quick_chain();
+}
+
 void leftside_three_pin() {
   cascadePID.target_set(110);
   wrist_motor.move(20);

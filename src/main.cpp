@@ -62,6 +62,7 @@ void initialize() {
   
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
+    {"right side three pin\n\npreload 2 on alliance line", rightside_three_pin},
     {"Skills auton\n\nthis is our skills auton", Skills_Aut},
     {"left side three pin\n\npreload 2 on alliance line", leftside_three_pin},
     {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
